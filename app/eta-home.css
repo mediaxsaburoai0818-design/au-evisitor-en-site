@@ -945,3 +945,9 @@
   .etahome #read-more .xrow{align-items:center}
   .etahome #read-more .xcard h3{margin:0}
 }
+/* 2026-11-29 okina：広い画面で TOP の写真が右に寄って見える件。1440px 以上は写真をページの本文幅の中央に収め、左右の端を背景になじませる（空の文字・印も本文幅の右端に寄せる） */
+@media (min-width:1440px){
+  .etahome .hero .hero-media.slider{left:50% !important;right:auto !important;width:1320px !important;transform:translateX(-50%);
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%)}
+  .etahome .hero .sky{left:auto !important;right:calc(50% - 560px) !important}
+}
