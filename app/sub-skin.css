@@ -97,3 +97,28 @@
 .xskin .xcta p{color:#D7E9F5}
 .xskin .xcta .btn{background:var(--color-cta) !important;color:var(--cta-ink) !important}
 .xskin .xbox{border-radius:14px}
+
+/* ── 2026-11-29 okina：下層のキービジュアルを「画像が先」に（英語の下層＋各言語の記事） ──
+   画面幅いっぱいの写真（角丸・影なし・下端は白になじませる）に見出しを重ね、パンくず→要点（説明文＋確認日）を写真の下に置く。中身の文章は触らない。 */
+.xskin .xgrid > .xhero{
+  display:grid !important;grid-column:1/-1;position:relative;width:100vw;margin:0 calc(50% - 50vw) 36px !important;padding:0 !important;
+  background:none !important;box-shadow:none !important;clip-path:none !important;border:0 !important;
+  grid-template-columns:minmax(var(--container-pad,24px),1fr) minmax(0,calc(var(--container-max,1200px) - 2*var(--container-pad,24px))) minmax(var(--container-pad,24px),1fr);
+  grid-template-rows:minmax(230px,1fr) auto 60px auto auto auto;align-items:end}
+.xskin .xgrid > .xhero::before{content:"";grid-column:1/-1;grid-row:1/4;align-self:stretch;min-height:440px;
+  background:linear-gradient(180deg,rgba(4,18,32,.06) 0%,rgba(4,18,32,.30) 42%,rgba(4,18,32,.62) 74%,rgba(4,18,32,.40) 88%,#fff 100%),var(--xhero-photo) center/cover no-repeat}
+.xskin .xgrid > .xhero::after{display:none !important}
+.xskin .xgrid > .xhero h1{grid-column:2;grid-row:2;z-index:1;color:#fff !important;max-width:24ch;margin:0 !important;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.xskin .xgrid > .xhero .xcrumb{grid-column:2;grid-row:4;margin:0 0 14px !important}
+.xskin .xgrid > .xhero .xlead{grid-column:2;grid-row:5;max-width:none !important;margin:0 !important;padding:20px 24px 14px !important;background:var(--color-bg-soft,#F4F7FA);border-left:4px solid var(--color-cta)}
+.xskin .xgrid > .xhero .xchecked{grid-column:2;grid-row:6;margin:0 !important;padding:0 24px 18px !important;background:var(--color-bg-soft,#F4F7FA);border-left:4px solid var(--color-cta)}
+.xskin .xgrid > .xhero .xlead:last-child{padding-bottom:20px !important}
+.xskin .xgrid section a,.xskin .xgrid article a{overflow-wrap:anywhere}
+@media (max-width:900px){
+  .xskin .xgrid > .xhero{grid-template-columns:16px minmax(0,1fr) 16px;grid-template-rows:minmax(130px,1fr) auto 44px auto auto auto;margin-bottom:26px !important}
+  .xskin .xgrid > .xhero::before{min-height:300px}
+  .xskin .xgrid > .xhero h1{font-size:29px !important}
+  .xskin .xgrid > .xhero .xlead{padding:14px 16px 10px !important}
+  .xskin .xgrid > .xhero .xchecked{padding:0 16px 14px !important}
+}
+.xskin{--xhero-photo:url(/images/hero-au.webp)}
