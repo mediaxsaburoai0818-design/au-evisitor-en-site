@@ -17,7 +17,8 @@ const SITE = { "nz-eta-site": { c: "B", kind: "nz" }, "au-evisitor-en-site": { c
 if (!SITE) throw new Error("unknown site " + pkg);
 const TOC = { en: "On this page", de: "Auf dieser Seite", ko: "이 페이지의 내용", nl: "Op deze pagina", fr: "Sur cette page", it: "In questa pagina",
   es: "En esta página", zh: "本页内容", "zh-cn": "本页内容", "zh-tw": "本頁內容",
-  "pl": "Na tej stronie" };
+  "pl": "Na tej stronie",
+  "pt": "Nesta página" };
 
 const { LANGS, LANG_CODES } = jiti("./data/langs/index.ts");
 const { FACTS: F } = jiti("./data/facts.ts");
