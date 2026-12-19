@@ -26,7 +26,8 @@ const TOC = { en: "On this page", de: "Auf dieser Seite", ko: "이 페이지의 
   "el": "Σε αυτή τη σελίδα",
   "hu": "Ezen az oldalon",
   "ro": "Pe această pagină",
-  "hr": "Na ovoj stranici" };
+  "hr": "Na ovoj stranici",
+  "he": "בעמוד זה" };
 
 const { LANGS, LANG_CODES } = jiti("./data/langs/index.ts");
 const { FACTS: F } = jiti("./data/facts.ts");
@@ -85,6 +86,9 @@ for (const c of LANG_CODES) {
   hd = must(hd, /\s*<button class="iconbtn burger".*?<\/button>/s, "");  // メニューが無いのでハンバーガーも出さない
   hd = must(hd, /(<summary class="lang"[^>]*>)EN /, (m, a) => a + esc(c.toUpperCase()) + " ");
   hd = must(hd, /(<a class="btn" href="[^"]+"[^>]*>).*?(<span)/s, wrap(esc(s.button) + " "));
+  // 対象外の読者に別のビザを案内する言語（he＝Visitor visa 600）は、申請ボタンの行き先も差し替える
+  const off = t.officialUrl;
+  if (off) hd = must(hd, /(<a class="btn" href=")[^"]+(")/, wrap(esc(off)));
   let ft = footer;
   ft = must(ft, /<a class="brand" href="\/">/, `<a class="brand" href="/${c}/">`);
   ft = must(ft, /(<span class="name">)[^<]*(<\/span>)/, wrap(esc(s.site)));
@@ -96,8 +100,9 @@ for (const c of LANG_CODES) {
   ct = must(ct, /(<h2>).*?(<\/h2>)/s, wrap(esc(s.ctaH)));
   ct = must(ct, /(<p>).*?(<\/p>)/s, wrap(esc(s.ctaP)));
   ct = must(ct, /(<a class="btn btn--ghost" href="[^"]+"[^>]*>).*?(<span)/s, wrap(esc(s.ctaB) + " "));
+  if (t.officialUrl) ct = ct.split(F.officialUrl).join(esc(t.officialUrl));
   if (!TOC[c]) throw new Error("TOC label missing: " + c);
-  CH[c] = { header: hd, footer: ft, cta: ct, aside: { toc: TOC[c], ctaTitle: s.ctaH, ctaBody: s.ctaP, ctaButton: s.button, ctaHref: btn[1],
+  CH[c] = { header: hd, footer: ft, cta: ct, aside: { toc: TOC[c], ctaTitle: s.ctaH, ctaBody: s.ctaP, ctaButton: s.button, ctaHref: t.officialUrl || btn[1],
     subLabel: s.site + " →", subHref: `/${c}/` } };
 }
 

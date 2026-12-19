@@ -104,7 +104,7 @@ export default async function LangDoc({ params }: { params: Promise<{ seg: strin
         />
 
         <div className="mt-12 reveal">
-          <a href={F.officialUrl} target="_blank" rel="noopener noreferrer" className="cta-button-red">{t.cta.button}</a>
+          <a href={t.officialUrl ?? F.officialUrl} target="_blank" rel="noopener noreferrer" className="cta-button-red">{t.cta.button}</a>
         </div>
 
         <DocFaq items={doc.faq} heading={t.practicalUi?.faq ?? "FAQ"} />

@@ -102,6 +102,16 @@ export const FACTS = {
   seqDefaultFare: "$2.50",
   /** WSI Link（St Marys駅⇔WSI空港の無料バス）の運行間隔（TfNSW） */
   wsiLinkEveryMinutes: 30,
+  /* ── Visitor visa（subclass 600・Tourist stream・国外申請）。eVisitor も ETA も使えない旅券（例: イスラエル＝/he/）向け。
+        2026-12-19 公式で確認: https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/visitor-600/tourist-stream-overseas
+        ⚠️ 申請料は公式ページが JavaScript で差し込む値で、取得できていない → 金額は書かない（Visa Pricing Estimator へ誘導） ── */
+  /** 1回の滞在の上限（「Up to 12 months」。実際の期間は付与時に決まる） */
+  visitor600StayMonths: 12,
+  /** 通算の上限: 18か月のうち12か月まで */
+  visitor600TotalMonths: 12,
+  visitor600PeriodMonths: 18,
+  visitor600Url:
+    "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/visitor-600/tourist-stream-overseas",
   updated: "2026-08-17",
   updatedLabel: "17 August 2026",
   /** 申請先。公式以外に窓口は無いので、CTAは全部ここを指す */

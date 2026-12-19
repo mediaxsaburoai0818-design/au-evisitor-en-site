@@ -74,7 +74,7 @@ export default async function SegPage({ params }: { params: Promise<{ seg: strin
             {t.hero.lead}
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <a href={F.officialUrl} target="_blank" rel="noopener noreferrer" className="btn-red">
+            <a href={t.officialUrl ?? F.officialUrl} target="_blank" rel="noopener noreferrer" className="btn-red">
               {t.hero.ctaPrimary}
             </a>
             <a href="#eligibility" className="btn-outline-light">
@@ -156,7 +156,7 @@ export default async function SegPage({ params }: { params: Promise<{ seg: strin
           ))}
         </div>
         <div className="mt-10 reveal">
-          <a href={F.officialUrl} target="_blank" rel="noopener noreferrer" className="cta-button-red">{t.steps.cta}</a>
+          <a href={t.officialUrl ?? F.officialUrl} target="_blank" rel="noopener noreferrer" className="cta-button-red">{t.steps.cta}</a>
         </div>
       </section>
 
@@ -221,7 +221,7 @@ export default async function SegPage({ params }: { params: Promise<{ seg: strin
           <h2 className="text-2xl md:text-3xl font-bold reveal" style={{ color: "#fff" }}>{t.cta.h2}</h2>
           <p className="mt-4 text-sm leading-relaxed reveal reveal-delay-1" style={{ color: "rgba(255,255,255,.85)" }}>{t.cta.p}</p>
           <div className="mt-8 reveal reveal-delay-2">
-            <a href={F.officialUrl} target="_blank" rel="noopener noreferrer" className="cta-button-red">{t.cta.button}</a>
+            <a href={t.officialUrl ?? F.officialUrl} target="_blank" rel="noopener noreferrer" className="cta-button-red">{t.cta.button}</a>
           </div>
           <p className="mt-8 text-xs leading-relaxed" style={{ color: "rgba(255,255,255,.7)" }}>
             {t.footer.disclaimer}

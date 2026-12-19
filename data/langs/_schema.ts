@@ -47,6 +47,11 @@ export type LangContent = {
   code: string;
   /** <html lang> に入れる値 */
   htmlLang: string;
+  /** 右から左に書く言語（he）だけ "rtl"。scripts/fix-lang-attr.mjs が <html dir> に入れる */
+  dir?: "rtl";
+  /** 申請ボタンの行き先。読者が eVisitor の対象外で別のビザ（例: Visitor visa 600）を案内する言語だけ指定。
+      無ければ FACTS.officialUrl（eVisitor の公式ページ） */
+  officialUrl?: string;
   /** 言語切替に出す表示名（その言語での自称） */
   label: string;
   /** 対象読者の国（ページ内の説明に使う） */

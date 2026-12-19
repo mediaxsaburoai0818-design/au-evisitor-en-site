@@ -64,6 +64,10 @@ import { hrPractical } from "./hr-practical";
 import { hrGuides } from "./hr-guides";
 import { hr } from "./hr";
 
+import { hePractical } from "./he-practical";
+import { heGuides } from "./he-guides";
+import { he } from "./he";
+
 /**
  * 言語ディレクトリの登録簿。
  * ⚠️ 英語はルート（/）で配信しているのでここには入れない。
@@ -71,6 +75,7 @@ import { hr } from "./hr";
  * ⚠️ 対象／対象外で主張が真逆になる。ここを取り違えると読者を誤った申請に誘導する。
  *    対象（欧州36か国・無料のeVisitor）… de / nl / fr / it / es / pl / pt / da / no / fi / cs / el / hu / ro / hr
  *    対象外（有料のETA 601が必要）……… ko / zh / zh-tw
+ *    対象外（eVisitor も ETA も不可→Visitor visa 600・有料）… he（イスラエル。乗継も TWOV 対象外→Transit visa 771）
  *    ⚠️ es はスペイン国籍向け。中南米のスペイン語圏はeVisitorの対象外なので、
  *       比較表と記事で subclass 600 へ誘導している（文面を削らないこと）。
  */
@@ -99,6 +104,7 @@ export const LANGS: Record<string, LangContent> = {
   hu: withPractical(hu, huPractical, huGuides),
   ro: withPractical(ro, roPractical, roGuides),
   hr: withPractical(hr, hrPractical, hrGuides),
+  he: withPractical(he, hePractical, heGuides),
 };
 export const LANG_CODES = Object.keys(LANGS);
 export type { LangContent };
