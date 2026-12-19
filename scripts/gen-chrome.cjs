@@ -21,7 +21,8 @@ const TOC = { en: "On this page", de: "Auf dieser Seite", ko: "이 페이지의 
   "pt": "Nesta página",
   "da": "På denne side",
   "no": "På denne siden",
-  "fi": "Tällä sivulla" };
+  "fi": "Tällä sivulla",
+  "cs": "Na této stránce" };
 
 const { LANGS, LANG_CODES } = jiti("./data/langs/index.ts");
 const { FACTS: F } = jiti("./data/facts.ts");
